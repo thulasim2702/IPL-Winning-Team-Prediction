@@ -110,7 +110,9 @@ if st.button("🏆 PREDICT WINNING TEAM", use_container_width=True):
         "venue": venue
     }])
 
-    probabilities = model.predict_proba(input_data)[0]
+    input_data = input_data.astype(str)
+
+probabilities = model.predict_proba(input_data)[0]
     classes = list(model.classes_)
 
     team1_prob = probabilities[classes.index(1)] * 100
